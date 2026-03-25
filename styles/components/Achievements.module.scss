@@ -1,0 +1,134 @@
+@import '../variables';
+
+.achievements {
+  padding: $section-padding;
+  position: relative;
+  overflow: hidden;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.sectionLabel {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: $accent-cyan;
+  margin-bottom: 1.5rem;
+}
+
+/* Achievement cards */
+.achList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.achCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  transition: $transition;
+
+  &:hover {
+    border-color: $border-accent;
+    transform: translateX(6px);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .achIcon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .achContent {
+    .achTitle {
+      font-family: $font-heading;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin-bottom: 0.2rem;
+    }
+
+    .achSub {
+      font-size: 0.82rem;
+      color: $text-muted;
+    }
+  }
+}
+
+/* Certifications */
+.certList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.certCard {
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 14px;
+  padding: 1.5rem;
+  transition: $transition;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 217, 255, 0.1), transparent);
+    pointer-events: none;
+  }
+
+  &:hover {
+    border-color: $border-accent;
+    transform: translateX(6px);
+  }
+
+  .certIssuer {
+    font-family: $font-mono;
+    font-size: 0.72rem;
+    color: $accent-cyan;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .certName {
+    font-family: $font-heading;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: 0.25rem;
+  }
+
+  .certLevel {
+    font-size: 0.82rem;
+    color: $text-muted;
+  }
+}

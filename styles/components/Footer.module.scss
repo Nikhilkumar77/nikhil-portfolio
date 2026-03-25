@@ -1,0 +1,56 @@
+@import '../variables';
+
+.footer {
+  padding: 2.5rem 0;
+  border-top: 1px solid $border-color;
+  background: $bg-primary;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.logo {
+  font-family: $font-heading;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: $text-primary;
+
+  span { color: $accent-cyan; }
+}
+
+.copy {
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  color: $text-muted;
+
+  span { color: $accent-cyan; }
+}
+
+.links {
+  display: flex;
+  gap: 1rem;
+}
+
+.link {
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  color: $text-muted;
+  cursor: pointer;
+  transition: $transition;
+  border: none;
+  background: none;
+
+  &:hover {
+    color: $accent-cyan;
+  }
+}

@@ -1,0 +1,132 @@
+@import '../variables';
+
+.about {
+  padding: $section-padding;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, $accent-cyan, transparent);
+    opacity: 0.3;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.left {
+  .text {
+    font-size: 1.05rem;
+    color: $text-secondary;
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+
+    strong {
+      color: $accent-cyan;
+      font-weight: 600;
+    }
+  }
+
+  .info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .infoItem {
+    .label {
+      font-family: $font-mono;
+      font-size: 0.72rem;
+      color: $text-muted;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.25rem;
+    }
+
+    .value {
+      font-size: 0.95rem;
+      color: $text-primary;
+      font-weight: 500;
+    }
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.statCard {
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: $transition;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0, 217, 255, 0.05), transparent);
+    opacity: 0;
+    transition: $transition;
+  }
+
+  &:hover {
+    border-color: $border-accent;
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  .number {
+    font-family: $font-heading;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: $accent-cyan;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .numLabel {
+    font-size: 0.85rem;
+    color: $text-secondary;
+    line-height: 1.4;
+  }
+
+  &.orange .number {
+    color: $accent-orange;
+  }
+
+  &.purple .number {
+    color: $accent-purple;
+  }
+
+  &.green .number {
+    color: $accent-green;
+  }
+}

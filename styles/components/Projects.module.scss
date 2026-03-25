@@ -1,0 +1,191 @@
+@import '../variables';
+
+.projects {
+  padding: $section-padding;
+  background: $bg-secondary;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 3.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.75rem;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  transition: $transition;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to right, $accent-cyan, $accent-purple);
+    opacity: 0;
+    transition: $transition;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: $border-accent;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+
+    &::before {
+      opacity: 1;
+    }
+
+    .cardGlow {
+      opacity: 0.6;
+    }
+  }
+}
+
+.cardGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: radial-gradient(ellipse at top, rgba(0, 217, 255, 0.08) 0%, transparent 70%);
+  opacity: 0;
+  transition: $transition-slow;
+  pointer-events: none;
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.projectIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(0, 217, 255, 0.15), rgba(139, 92, 246, 0.1));
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.linkBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid $border-color;
+  background: transparent;
+  color: $text-secondary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: $transition;
+  font-family: $font-mono;
+
+  &:hover {
+    border-color: $accent-cyan;
+    color: $accent-cyan;
+    background: rgba(0, 217, 255, 0.08);
+  }
+}
+
+.projectName {
+  font-family: $font-heading;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: $text-primary;
+  margin-bottom: 0.35rem;
+}
+
+.projectType {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $accent-cyan;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.desc {
+  font-size: 0.9rem;
+  color: $text-secondary;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+.highlights {
+  list-style: none;
+  margin-bottom: 1.5rem;
+
+  li {
+    font-size: 0.85rem;
+    color: $text-secondary;
+    padding-left: 1.2rem;
+    position: relative;
+    margin-bottom: 0.4rem;
+
+    &::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: $accent-cyan;
+      font-size: 0.75rem;
+    }
+  }
+}
+
+.techStack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid $border-color;
+}
+
+.tech {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $text-muted;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border-color;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  transition: $transition;
+
+  &:hover {
+    color: $accent-cyan;
+    border-color: rgba(0, 217, 255, 0.2);
+  }
+}

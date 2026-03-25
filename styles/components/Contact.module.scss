@@ -1,0 +1,126 @@
+@import '../variables';
+
+.contact {
+  padding: $section-padding;
+  background: $bg-secondary;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 217, 255, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: $text-secondary;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.contactCard {
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  padding: 1.75rem 1.25rem;
+  transition: $transition;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+
+  &:hover {
+    border-color: $border-accent;
+    transform: translateY(-4px);
+    box-shadow: 0 16px 60px rgba(0, 0, 0, 0.3);
+    background: $bg-card-hover;
+
+    .cardIcon {
+      background: rgba(0, 217, 255, 0.15);
+      border-color: $accent-cyan;
+    }
+
+    .cardLabel {
+      color: $accent-cyan;
+    }
+  }
+
+  .cardIcon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid $border-color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin: 0 auto 1rem;
+    transition: $transition;
+  }
+
+  .cardLabel {
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: 0.35rem;
+    transition: $transition;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .cardValue {
+    font-size: 0.85rem;
+    color: $text-muted;
+    word-break: break-all;
+  }
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: $accent-cyan;
+  color: $bg-primary;
+  font-family: $font-mono;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 1rem 2.5rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: $transition;
+  letter-spacing: 0.05em;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $glow-cyan;
+    background: darken(#00d9ff, 8%);
+  }
+}

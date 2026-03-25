@@ -1,0 +1,109 @@
+@import '../variables';
+
+.skills {
+  padding: $section-padding;
+  background: $bg-secondary;
+  position: relative;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.category {
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  padding: 2rem;
+  transition: $transition;
+
+  &:hover {
+    border-color: $border-accent;
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.catHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 1.5rem;
+
+  .icon {
+    font-size: 1.5rem;
+  }
+
+  .catTitle {
+    font-family: $font-heading;
+    font-size: 1rem;
+    font-weight: 600;
+    color: $text-primary;
+  }
+}
+
+.skillList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skillTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.875rem;
+  border-radius: 8px;
+  font-family: $font-mono;
+  font-size: 0.78rem;
+  border: 1px solid;
+  transition: $transition;
+  cursor: default;
+
+  &.cyan {
+    background: rgba(0, 217, 255, 0.07);
+    border-color: rgba(0, 217, 255, 0.2);
+    color: $accent-cyan;
+
+    &:hover {
+      background: rgba(0, 217, 255, 0.15);
+    }
+  }
+
+  &.orange {
+    background: rgba(255, 107, 53, 0.07);
+    border-color: rgba(255, 107, 53, 0.2);
+    color: $accent-orange;
+
+    &:hover {
+      background: rgba(255, 107, 53, 0.15);
+    }
+  }
+
+  &.purple {
+    background: rgba(139, 92, 246, 0.07);
+    border-color: rgba(139, 92, 246, 0.2);
+    color: $accent-purple;
+
+    &:hover {
+      background: rgba(139, 92, 246, 0.15);
+    }
+  }
+
+  &.green {
+    background: rgba(16, 185, 129, 0.07);
+    border-color: rgba(16, 185, 129, 0.2);
+    color: $accent-green;
+
+    &:hover {
+      background: rgba(16, 185, 129, 0.15);
+    }
+  }
+}

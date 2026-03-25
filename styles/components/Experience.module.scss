@@ -1,0 +1,197 @@
+@import '../variables';
+
+.experience {
+  padding: $section-padding;
+  position: relative;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 5rem;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.sideContent {
+  position: sticky;
+  top: 100px;
+
+  @media (max-width: 900px) {
+    position: static;
+  }
+}
+
+.timelineWrap {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, $accent-cyan, transparent);
+    opacity: 0.3;
+  }
+}
+
+.timelineItem {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.dot {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: $bg-card;
+  border: 2px solid $accent-cyan;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  flex: 1;
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  padding: 1.75rem;
+  transition: $transition;
+
+  &:hover {
+    border-color: $border-accent;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.company {
+  font-family: $font-heading;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.period {
+  font-family: $font-mono;
+  font-size: 0.75rem;
+  color: $accent-cyan;
+  background: rgba(0, 217, 255, 0.08);
+  border: 1px solid rgba(0, 217, 255, 0.2);
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.role {
+  font-family: $font-mono;
+  font-size: 0.82rem;
+  color: $accent-orange;
+  margin-bottom: 1rem;
+}
+
+.bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  li {
+    font-size: 0.9rem;
+    color: $text-secondary;
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.6;
+
+    &::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: $accent-cyan;
+      font-size: 1rem;
+    }
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid $border-color;
+}
+
+.tag {
+  font-family: $font-mono;
+  font-size: 0.72rem;
+  color: $text-muted;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid $border-color;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+}
+
+// Education section
+.educationCard {
+  background: $bg-card;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+  transition: $transition;
+  border-left: 3px solid;
+
+  &:nth-child(1) { border-left-color: $accent-cyan; }
+  &:nth-child(2) { border-left-color: $accent-purple; }
+  &:nth-child(3) { border-left-color: $accent-orange; }
+
+  &:hover {
+    transform: translateX(4px);
+    background: $bg-card-hover;
+  }
+
+  .school {
+    font-family: $font-heading;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: 0.25rem;
+  }
+
+  .degree {
+    font-size: 0.82rem;
+    color: $text-secondary;
+    margin-bottom: 0.5rem;
+  }
+
+  .eduMeta {
+    display: flex;
+    gap: 1rem;
+    font-family: $font-mono;
+    font-size: 0.75rem;
+    color: $text-muted;
+  }
+}
